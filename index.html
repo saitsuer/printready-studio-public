@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintReady Studio — Design. Print. Cut. Done.</title>
+<meta name="description" content="Native Android app for creating business cards, invitations and labels, then printing them as PDFs at their exact physical size.">
+<style>
+  :root {
+    --navy: #16324F;
+    --gold: #D9A62E;
+    --teal: #2A9D8F;
+    --page: #EEF2F6;
+    --card: #FFFFFF;
+    --ink: #17212B;
+    --muted: #64748B;
+    --line: #D8E0E9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0E1A26;
+      --card: #16232F;
+      --ink: #E8EEF4;
+      --muted: #9AAABB;
+      --line: #26384A;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1.25rem 4rem;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 52rem; margin: 0 auto; }
+  header {
+    background: var(--navy);
+    margin: 0 -1.25rem 3rem;
+    padding: 3rem 1.25rem;
+    color: #fff;
+    text-align: center;
+  }
+  header img { width: 96px; height: 96px; border-radius: 22px; }
+  header h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 1rem 0 .3rem; }
+  header .tagline {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin: 0 0 1rem;
+  }
+  header p.lede {
+    margin: 0 auto;
+    max-width: 34rem;
+    color: #B9C7D6;
+  }
+  h2 {
+    font-size: 1.2rem;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: .45rem;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+  }
+  .card h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: .9rem;
+  }
+  .shots img {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: block;
+  }
+  .links { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .7rem; }
+  .links a {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: .93rem;
+    background: var(--navy);
+    color: #fff;
+  }
+  .links a.ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .note {
+    border-left: 4px solid var(--teal);
+    background: var(--card);
+    border-radius: 0 14px 14px 0;
+    padding: 1.1rem 1.25rem;
+    margin-top: 2.5rem;
+    font-size: .93rem;
+  }
+  .note p { margin: 0; }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .85rem;
+    text-align: center;
+  }
+  a { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="screenshots/app_icon.png" alt="PrintReady Studio icon">
+  <h1>PrintReady Studio</h1>
+  <p class="tagline">Design. Print. Cut. Done.</p>
+  <p class="lede">A native Android app for creating business cards, greeting
+  cards, invitations and labels &mdash; then exporting them as print-ready PDFs
+  at their exact physical size.</p>
+</header>
+
+<div class="wrap">
+
+  <h2>Why it exists</h2>
+  <p>Generic design apps produce images. Printing an image gives you a card that
+  is &ldquo;about right&rdquo; &mdash; slightly scaled, slightly off, unusable as
+  an actual business card. PrintReady Studio treats physical size as the primary
+  constraint: a 3.5 &times; 2 inch card measures 3.5 &times; 2 inches on paper,
+  every time.</p>
+
+  <h2>What it does</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Exact physical sizing</h3>
+      <p>Vector PDF output on US Letter or A4 with crop marks, bleed and
+      safe-area guides. Designs are never stretched to fill the page.</p>
+    </div>
+    <div class="card">
+      <h3>Correct duplex alignment</h3>
+      <p>Back pages are transformed for long-edge or short-edge flip so front
+      and back line up after the paper is turned over.</p>
+    </div>
+    <div class="card">
+      <h3>Form-first editing</h3>
+      <p>Fill in a short form and get a finished card &mdash; or open the
+      advanced canvas editor for full manual control.</p>
+    </div>
+    <div class="card">
+      <h3>Private by design</h3>
+      <p>No account, no network permission, no analytics. Projects never leave
+      the device.</p>
+    </div>
+  </div>
+
+  <h2>Screens</h2>
+  <div class="shots">
+    <img src="screenshots/01_home.png" alt="Home screen with four product categories">
+    <img src="screenshots/02_template_gallery.png" alt="Business card template gallery">
+    <img src="screenshots/03_new_project_form.png" alt="New project setup with front and back preview">
+    <img src="screenshots/04_details_form.png" alt="Content details form">
+  </div>
+
+  <div class="links">
+    <a href="privacy/">Privacy policy</a>
+    <a class="ghost" href="https://github.com/saitsuer/printready-studio-public">Source excerpt on GitHub</a>
+  </div>
+
+  <div class="note">
+    <p><strong>Note:</strong> the linked repository is a partial, non-buildable
+    excerpt published for review. The complete source is private and the app is
+    proprietary &mdash; all rights reserved.</p>
+  </div>
+
+  <footer>
+    PrintReady Studio &copy; 2026 saitsuer &middot; All rights reserved<br>
+    Contact: <a href="mailto:saitsuer@gmail.com">saitsuer@gmail.com</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
